@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info:
+  title: Empire Hub Phones API
+  version: 0.1.0
+  description: Initial implementation inventory. Final contract to be updated after approved execution.
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is healthy
