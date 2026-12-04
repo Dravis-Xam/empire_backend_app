@@ -7,6 +7,7 @@ import { authenticateRequest, setupAuth } from "./auth";
 import { wrapAsync } from "./error";
 import { getPaymentCallbackOrderId, getPaymentCallbackStatus, isValidKopoKopoCallback, pay, send_invoice_email } from "./pay";
 import { storage } from "./storage";
+import { toPublicProduct } from "./dto";
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   // Set up authentication (passport)
@@ -33,7 +34,8 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // PRODUCTS
   app.get(api.products.list.path, wrapAsync(async (req, res) => {
     const products = await storage.getProducts();
-    res.json(products);
+    const role = (req.user as any)?.role;
+    res.json(products.map((product) => toPublicProduct(product, role)));
   }));
 
   app.get(api.products.getItem.path, wrapAsync(async (req, res) => {
@@ -42,7 +44,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     if (!product) {
       return res.status(404).json({ message: "Product not found" });
     }
-    return res.json(product);
+    return res.json(toPublicProduct(product, (req.user as any)?.role));
   }));
 
   app.post('/api/products/barcode/bulk-fetch', wrapAsync(async (req, res) => {

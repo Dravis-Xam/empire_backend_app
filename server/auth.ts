@@ -12,6 +12,7 @@ import { promisify } from "util";
 import { z } from "zod";
 import { captureRedirectUri, getFrontendUrl } from "./auth-utils";
 import { storage } from "./storage";
+import { forceClientRole } from "./dto";
 
 const scryptAsync = promisify(scrypt);
 
@@ -332,7 +333,7 @@ export function setupAuth(app: Express) {
       }
 
       const created = await storage.createUser({
-        ...input,
+        ...forceClientRole(input),
         password: await hashPassword(input?.password ?? ""),
       });
 
