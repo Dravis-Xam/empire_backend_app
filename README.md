@@ -63,10 +63,12 @@ The server uses `PORT` when provided and otherwise listens on `5000`.
 
 ### Deploying to Render
 
-The Render build must run `npm ci && npm run build` before the start command `npm start`.
-The build creates `dist/index.cjs`, which the start command runs. These commands are
-defined in `render.yaml` for Blueprint deployments; for an existing dashboard-managed
-service, set the same values under **Build Command** and **Start Command**.
+The Render build must run `npm ci --include=dev && npm run build` before the start
+command `npm start`. The build tool `tsx` is a development dependency, so include
+development dependencies during the build. The build creates `dist/index.cjs`, which
+the start command runs. These commands are defined in `render.yaml` for Blueprint
+deployments; for an existing dashboard-managed service, set the same values under
+**Build Command** and **Start Command**.
 
 ## Payment Flow
 
